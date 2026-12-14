@@ -111,7 +111,7 @@ export function ServiceDetailView({ service, nextService, logo }) {
                 <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 pb-14 sm:pb-20" aria-label="Selected service work">
                   {service.gallery.slice(0, 2).map((item) => (
                     <figure key={item.src} className="relative overflow-hidden bg-neutral-200 aspect-[4/3]">
-                      <Image src={item.src} alt={item.alt} fill sizes="(max-width: 640px) 100vw, 50vw" className="object-cover" />
+                      <Image src={item.src} alt={item.alt} fill sizes="(max-width: 640px) 100vw, 50vw" className="object-cover" unoptimized />
                     </figure>
                   ))}
                 </section>

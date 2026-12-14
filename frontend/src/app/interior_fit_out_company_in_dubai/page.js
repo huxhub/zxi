@@ -143,7 +143,7 @@ const FEATURED_PROJECTS = [
     title: 'City Walk',
     category: 'Residential',
     location: 'Dubai',
-    image: '/projects/city-walk/01.jpg',
+    image: '/interior-fitout/city-walk.webp',
     href: '/projects/city-walk',
     alt: 'Completed residential interior at City Walk in Dubai',
   },
@@ -151,7 +151,7 @@ const FEATURED_PROJECTS = [
     title: 'Gemma',
     category: 'Retail',
     location: 'Dubai Design District',
-    image: '/projects/gemma/01.jpg',
+    image: '/interior-fitout/gemma.webp',
     href: '/projects/gemma',
     alt: 'Gemma jewellery boutique interior fit-out in Dubai Design District',
   },
@@ -159,7 +159,7 @@ const FEATURED_PROJECTS = [
     title: 'Plug Media',
     category: 'Commercial',
     location: 'Al Quoz, Dubai',
-    image: '/projects/plug-media/01.jpg',
+    image: '/interior-fitout/plug-media.webp',
     href: '/projects/plug-media',
     alt: 'Plug Media office reception interior fit-out in Al Quoz, Dubai',
   },
@@ -475,6 +475,7 @@ export default function InteriorFitOutDubaiPage() {
                         fill
                         sizes="(max-width: 640px) 35vw, (max-width: 1024px) 28vw, 300px"
                         className="object-cover"
+                        unoptimized
                       />
                     </span>
                     <span className="fitout-project-info">

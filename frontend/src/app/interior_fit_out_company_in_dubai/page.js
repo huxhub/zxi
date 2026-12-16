@@ -4,7 +4,7 @@ import { SiteNav } from '@/components/layout/site-nav';
 import { Footer } from '@/components/layout/footer';
 import './page.css';
 
-const PAGE_PATH = '/interior_fit_out_company_in_dubai';
+const PAGE_PATH = '/interior-fit-out-company-in-dubai';
 const PAGE_URL = `https://zxi.ae${PAGE_PATH}`;
 
 export const metadata = {

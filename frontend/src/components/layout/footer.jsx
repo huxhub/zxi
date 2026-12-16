@@ -152,7 +152,7 @@ export function Footer({ logo, onNavigate }) {
             Hospitality & wellness
           </Link>
           <Link
-            href="/interior_fit_out_company_in_dubai"
+            href="/interior-fit-out-company-in-dubai"
             className="text-[#282722] hover:text-[#5C574E] transition-colors"
           >
             Interior fit-out company in Dubai

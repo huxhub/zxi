@@ -17,11 +17,18 @@ function PageBackButtonControl({ pathname, router }) {
 
   useEffect(() => {
     const revealBackButton = () => {
-      if (window.scrollY > 72) setHasScrolled(true);
+      if (window.scrollY > 72) {
+        setHasScrolled(true);
+        window.removeEventListener('scroll', revealBackButton);
+      }
     };
 
-    window.addEventListener('scroll', revealBackButton, { passive: true });
-    return () => window.removeEventListener('scroll', revealBackButton);
+    const rafId = window.scrollY > 72 ? window.requestAnimationFrame(revealBackButton) : 0;
+    if (!rafId) window.addEventListener('scroll', revealBackButton, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', revealBackButton);
+    };
   }, []);
 
   return (

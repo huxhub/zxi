@@ -195,6 +195,7 @@ export function BlogDetailView({ post, nextPosts = [], logo }) {
                 </div>
                 <Link
                   href="/blog"
+                  prefetch={false}
                   className="hover:text-neutral-900 transition-colors inline-flex items-center gap-1 font-medium text-neutral-700"
                 >
                   View all journal entries &rarr;
@@ -218,6 +219,7 @@ export function BlogDetailView({ post, nextPosts = [], logo }) {
               </div>
               <Link
                 href="/blog"
+                prefetch={false}
                 className="hidden sm:inline-flex items-center gap-1 text-xs uppercase tracking-widest text-neutral-700 hover:text-neutral-950 font-medium transition-colors"
               >
                 All articles &rarr;
@@ -229,6 +231,7 @@ export function BlogDetailView({ post, nextPosts = [], logo }) {
                 <Link
                   key={relatedPost.id}
                   href={`/blog/${relatedPost.slug}`}
+                  prefetch={false}
                   className="group flex flex-col justify-between"
                   aria-label={`Read ${relatedPost.title}`}
                 >

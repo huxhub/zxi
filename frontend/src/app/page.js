@@ -1,6 +1,7 @@
 import media from '../../zxi-source/images.json';
 import { HomeView } from '@/features/home';
 import { portfolioProjects } from '@/lib/projects';
+import { GOOGLE_REVIEWS, GOOGLE_RATING_SUMMARY } from '@/features/home/reviews-data';
 
 export const metadata = {
   title: 'ZXI Interiors and Contracting | Dubai',
@@ -21,7 +22,21 @@ export default function Page() {
     if (!item) throw new Error(`Missing exported ZXI image ${id}`);
     return { src: `/zxi/${item.local_file.replaceAll('\\', '/')}`, width: item.width, height: item.height };
   };
-  const projects = portfolioProjects;
+  const projects = portfolioProjects.slice(0, 5).map(({ slug, title, location, category, image: projectImage }) => ({
+    slug,
+    title,
+    location,
+    category,
+    image: projectImage,
+  }));
+  const reviews = GOOGLE_REVIEWS.slice(0, 20).map(({ id, author, avatar, time, stars, text }) => ({
+    id,
+    author,
+    avatar,
+    time,
+    stars,
+    text,
+  }));
   const services = [
     ['Commercial Fitouts', 'Efficient workplaces delivered from plan to handover.', 1348, 'commercial-fitouts'],
     ['Residential Interiors', 'Refined homes built with comfort and precision.', 'residential-interiors-home', 'residential-interiors'],
@@ -76,7 +91,7 @@ export default function Page() {
   };
   return <>
     <HomeView data={{
-    logo: { src: '/zxi_dubailogo_black.svg', width: 220, height: 80 }, hero: image(246), cta: image(245), projects, services, advantages,
+    logo: { src: '/zxi_dubailogo_black.svg', width: 220, height: 80 }, hero: image(246), cta: image(245), projects, services, advantages, reviews, ratingSummary: GOOGLE_RATING_SUMMARY,
     intro: 'Considered interiors for homes, workplaces, and hospitality spaces across the UAE.',
     faq,
   }} />

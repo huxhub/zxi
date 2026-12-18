@@ -2,6 +2,7 @@ import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import { SERVICES_DATA, SERVICE_SLUGS, getServiceBySlug } from '@/features/services/services-data';
 import { ServiceDetailView } from '@/features/services/service-detail-view';
+import productsData from '@/features/products/products-data.json';
 
 export function generateStaticParams() {
   return SERVICE_SLUGS.map((slug) => ({ slug }));
@@ -42,7 +43,8 @@ async function ServiceContent({ params }) {
   }
 
   const service = SERVICES_DATA[index];
-  const nextService = SERVICES_DATA[(index + 1) % SERVICES_DATA.length];
+  const nextServiceItem = SERVICES_DATA[(index + 1) % SERVICES_DATA.length];
+  const nextService = { slug: nextServiceItem.slug, title: nextServiceItem.title };
   const serviceSchema = {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -60,6 +62,7 @@ async function ServiceContent({ params }) {
       <ServiceDetailView
         service={service}
         nextService={nextService}
+        categories={service.slug === 'custom-furniture' ? productsData : []}
         logo={{ src: '/zxi_dubailogo_black.svg', width: 220, height: 80 }}
       />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />

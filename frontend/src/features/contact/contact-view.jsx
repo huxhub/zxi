@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { SiteNav } from '@/components/layout/site-nav';
 import { Footer } from '@/components/layout/footer';
+import './contact.css';
 
 const details = [
   { label: 'Email', value: 'info@zxi.ae', href: 'mailto:info@zxi.ae' },

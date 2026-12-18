@@ -33,7 +33,7 @@ export function ProjectDetail({ project, next }) {
     <div className="project-track">
       <section className="project-cover">
         <div className="project-title-panel">
-          <Link className="project-back" href="/projects">&#8598; All projects</Link>
+          <Link className="project-back" href="/projects" prefetch={false}>&#8598; All projects</Link>
           <div className="project-thumbnail">
             <div>
               <Photo image={thumbImage} alt={`${project.title} detail`} priority sizes="(max-width: 991px) 100vw, 60vw" />
@@ -68,13 +68,13 @@ export function ProjectDetail({ project, next }) {
       ))}
       <section className="project-next" style={{ background: next.color }}>
         <p className="folio-eyebrow">Next project</p>
-        <Link href={`/projects/${next.slug}`}>
+        <Link href={`/projects/${next.slug}`} prefetch={false}>
           <div className="project-next-image">
             <Photo image={next.image} alt={next.title} sizes="50vw" />
           </div>
           <h2>{next.title} <span>&#8599;</span></h2>
         </Link>
-        <Link href="/projects">Back to all projects</Link>
+        <Link href="/projects" prefetch={false}>Back to all projects</Link>
       </section>
     </div>
   </div></>;

@@ -6,16 +6,16 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { SiteNav } from '@/components/layout/site-nav';
 import { Footer } from '@/components/layout/footer';
-import categories from '@/features/products/products-data.json';
 import '@/features/products/products.css';
 
-export function ServiceDetailView({ service, nextService, logo }) {
+export function ServiceDetailView({ service, nextService, logo, categories = [] }) {
   const router = useRouter();
 
   const dialog = useRef(null);
   const [selected, setSelected] = useState(null);
   const [index, setIndex] = useState(0);
-  const category = selected === null ? null : categories[selected];
+  const categoryList = categories || [];
+  const category = selected === null ? null : categoryList[selected];
   const item = category?.items[index];
 
   useEffect(() => {
@@ -131,7 +131,7 @@ export function ServiceDetailView({ service, nextService, logo }) {
                 </div>
 
                 <div className="products-collection !w-full !max-w-full !p-0">
-                  {categories.map((entry, categoryIndex) => (
+                  {categoryList.map((entry, categoryIndex) => (
                     <button
                       className={`products-card ${categoryIndex === 0 ? 'products-card--lead' : ''}`}
                       key={entry.slug}

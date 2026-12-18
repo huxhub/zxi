@@ -1,4 +1,5 @@
 import { BlogView } from '@/features/blog/blog-view';
+import { BLOG_POSTS, BLOG_CATEGORIES } from '@/features/blog/blog-data';
 
 export const metadata = {
   title: 'Dubai Interior Design & Fitout Insights',
@@ -8,5 +9,15 @@ export const metadata = {
 };
 
 export default function BlogPage() {
-  return <BlogView logo={{ src: '/zxi_dubailogo_black.svg', width: 220, height: 80 }} />;
+  const posts = BLOG_POSTS.map(({ id, slug, title, category, date, readTime, image, excerpt }) => ({
+    id,
+    slug,
+    title,
+    category,
+    date,
+    readTime,
+    image,
+    excerpt,
+  }));
+  return <BlogView logo={{ src: '/zxi_dubailogo_black.svg', width: 220, height: 80 }} posts={posts} categories={BLOG_CATEGORIES} />;
 }

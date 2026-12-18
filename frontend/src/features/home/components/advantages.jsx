@@ -20,11 +20,18 @@ export function Advantages({ items = [], lenisRef }) {
       gsap.set(bodies.slice(1), { height: 0 });
       gsap.set(images, { opacity: 1 });
       gsap.set([...images].slice(1), { opacity: 0 });
+      let lastActive = 0;
       const tl = gsap.timeline({ scrollTrigger: {
         trigger: root.current, start: 'top top', end: '+=100%', pin: true, scrub: true,
         invalidateOnRefresh: true,
         snap: { snapTo: 1 / items.length, duration: { min: .3, max: 1 }, delay: .15, ease: 'power4.inOut' },
-        onUpdate: self => setActive(Math.min(items.length - 1, Math.max(0, Math.ceil(self.progress * items.length) - 1))),
+        onUpdate: self => {
+          const next = Math.min(items.length - 1, Math.max(0, Math.ceil(self.progress * items.length) - 1));
+          if (next !== lastActive) {
+            lastActive = next;
+            setActive(next);
+          }
+        },
       } });
       panels.forEach((panel, i) => {
         if (i) {

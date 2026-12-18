@@ -4,7 +4,7 @@ import { PACKAGES } from '@/features/packages/packages-data';
 import { SERVICE_SLUGS } from '@/features/services/services-data';
 
 export default function sitemap() {
-  const lastModified = new Date();
+  const lastModified = '2026-12-18';
   const pages = ['', '/projects', '/services', '/packages', '/contact', '/blog', '/interior-fit-out-company-in-dubai'].map((path) => ({
     url: `https://zxi.ae${path}`, lastModified, changeFrequency: path === '' ? 'weekly' : 'monthly', priority: path === '' ? 1 : 0.8,
   }));

@@ -319,6 +319,7 @@ export default function InteriorFitOutDubaiPage() {
               </div>
               <Link
                 href="/services"
+                prefetch={false}
                 className="inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[.16em] text-neutral-900 hover:text-neutral-600 transition-colors"
               >
                 Explore all services <span aria-hidden="true">↗</span>
@@ -328,7 +329,7 @@ export default function InteriorFitOutDubaiPage() {
             <ol className="fitout-index">
               {SOLUTIONS.map((item) => (
                 <li key={item.number}>
-                  <Link href={item.href} className="fitout-index-row fitout-index-link">
+                  <Link href={item.href} prefetch={false} className="fitout-index-row fitout-index-link">
                     <h3 className="fitout-index-title">{item.title}</h3>
                     <p className="fitout-index-description">{item.text}</p>
                     <span className="fitout-index-arrow" aria-hidden="true">↗</span>
@@ -458,6 +459,7 @@ export default function InteriorFitOutDubaiPage() {
               </div>
               <Link
                 href="/projects"
+                prefetch={false}
                 className="inline-flex items-center gap-4 bg-[#E8DDCC] px-5 py-3.5 text-[11px] font-semibold uppercase tracking-[.16em] text-[#282722] transition-colors hover:bg-[#DCD0BE]"
               >
                 Explore All Projects <span aria-hidden="true">↗</span>
@@ -467,7 +469,7 @@ export default function InteriorFitOutDubaiPage() {
             <ol className="fitout-index fitout-projects">
               {FEATURED_PROJECTS.map((project) => (
                 <li key={project.title}>
-                  <Link href={project.href} className="fitout-project-row fitout-index-link">
+                  <Link href={project.href} prefetch={false} className="fitout-project-row fitout-index-link">
                     <span className="fitout-project-image">
                       <Image
                         src={project.image}
@@ -495,7 +497,7 @@ export default function InteriorFitOutDubaiPage() {
               <ul className="fitout-index fitout-packages">
                 {PACKAGE_LINKS.map((pkg) => (
                   <li key={pkg.href}>
-                    <Link href={pkg.href} className="fitout-index-row fitout-index-link">
+                    <Link href={pkg.href} prefetch={false} className="fitout-index-row fitout-index-link">
                       <span className="fitout-index-title">{pkg.title}</span>
                       <span className="fitout-index-description">{pkg.subtitle}</span>
                       <span className="fitout-index-arrow" aria-hidden="true">↗</span>

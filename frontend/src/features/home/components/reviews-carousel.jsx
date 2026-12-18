@@ -2,7 +2,12 @@
 
 import { useState, useRef, useMemo, useEffect } from 'react';
 import './reviews-carousel.css';
-import { GOOGLE_REVIEWS, GOOGLE_RATING_SUMMARY } from '../reviews-data';
+
+const DEFAULT_RATING_SUMMARY = {
+  average: 5,
+  totalReviews: 85,
+  googleSearchUrl: 'https://www.google.com/search?kgmid=/g/11gtz0sqgm&hl=en-AE&q=ZXI+Interiors+%26+Contracting+LLC#lrd=0x3e5f69650c5ffedf:0xd9dcac1f287125f0,1,,,,',
+};
 
 function StarIcon({ filled = true, className = 'review-star-svg' }) {
   return (
@@ -115,11 +120,12 @@ function ReviewCard({ review }) {
   );
 }
 
-export function ReviewsCarousel() {
+export function ReviewsCarousel({ reviews = [], ratingSummary }) {
   const viewportRef = useRef(null);
   const isPausedRef = useRef(false);
 
-  const displayedReviews = useMemo(() => GOOGLE_REVIEWS.slice(0, 20), []);
+  const summary = ratingSummary || DEFAULT_RATING_SUMMARY;
+  const displayedReviews = useMemo(() => (reviews || []).slice(0, 20), [reviews]);
   const move = (direction) => {
     const viewport = viewportRef.current;
     const card = viewport?.querySelector('.review-card');
@@ -134,23 +140,29 @@ export function ReviewsCarousel() {
     const viewport = viewportRef.current;
     if (!viewport) return;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let inView = false;
-    const observer = new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
-    }, { threshold: 0.25 });
-    observer.observe(viewport);
+    let timer = null;
 
-    const timer = window.setInterval(() => {
-      if (!inView || isPausedRef.current || reducedMotion.matches || document.hidden) return;
+    const advance = () => {
+      if (isPausedRef.current || reducedMotion.matches || document.hidden) return;
       const card = viewport.querySelector('.review-card');
       if (!card) return;
       const step = card.getBoundingClientRect().width + 12;
       const atEnd = viewport.scrollLeft + viewport.clientWidth >= viewport.scrollWidth - step / 2;
       viewport.scrollTo({ left: atEnd ? 0 : viewport.scrollLeft + step, behavior: 'smooth' });
-    }, 4500);
+    };
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !reducedMotion.matches) {
+        if (!timer) timer = window.setInterval(advance, 4500);
+      } else if (timer) {
+        window.clearInterval(timer);
+        timer = null;
+      }
+    }, { threshold: 0.25 });
+    observer.observe(viewport);
 
     return () => {
-      window.clearInterval(timer);
+      if (timer) window.clearInterval(timer);
       observer.disconnect();
     };
   }, []);
@@ -170,14 +182,14 @@ export function ReviewsCarousel() {
           </div>
           <div className="reviews-top-actions">
             <a
-              href={GOOGLE_RATING_SUMMARY.googleSearchUrl}
+              href={summary.googleSearchUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="reviews-clean-rating"
-              aria-label={`${GOOGLE_RATING_SUMMARY.average} out of 5 from ${GOOGLE_RATING_SUMMARY.totalReviews} client reviews`}
+              aria-label={`${summary.average} out of 5 from ${summary.totalReviews} client reviews`}
             >
               <span className="reviews-clean-score">
-                {Number(GOOGLE_RATING_SUMMARY.average).toFixed(1)}
+                {Number(summary.average).toFixed(1)}
                 <small>/ 5</small>
               </span>
               <div className="reviews-rating-proof">
@@ -186,7 +198,7 @@ export function ReviewsCarousel() {
                     <StarIcon key={i} />
                   ))}
                 </div>
-                <span className="reviews-rating-count">Based on {GOOGLE_RATING_SUMMARY.totalReviews} Google reviews <b aria-hidden="true">↗</b></span>
+                <span className="reviews-rating-count">Based on {summary.totalReviews} Google reviews <b aria-hidden="true">↗</b></span>
               </div>
             </a>
             <div className="reviews-top-nav" aria-label="Review carousel direction">

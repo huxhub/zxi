@@ -29,5 +29,12 @@ async function ProjectContent({ params }) {
   const orderedProjects = orderProjects(projects);
   const index = orderedProjects.findIndex((item) => item.slug === slug);
   if (index < 0) notFound();
-  return <ProjectShell logo={{ src: '/zxi_dubailogo_black.svg', width: 220, height: 80 }}><ProjectDetail project={orderedProjects[index]} next={orderedProjects[(index + 1) % orderedProjects.length]} /></ProjectShell>;
+  const nextProject = orderedProjects[(index + 1) % orderedProjects.length];
+  const next = {
+    slug: nextProject.slug,
+    title: nextProject.title,
+    color: nextProject.color,
+    image: nextProject.image,
+  };
+  return <ProjectShell logo={{ src: '/zxi_dubailogo_black.svg', width: 220, height: 80 }}><ProjectDetail project={orderedProjects[index]} next={next} /></ProjectShell>;
 }

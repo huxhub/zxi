@@ -38,7 +38,18 @@ async function BlogDetailContent({ params }) {
 
   const post = BLOG_POSTS[index];
   // Next 3 related posts (wrapping around)
-  const nextPosts = BLOG_POSTS.filter((_, i) => i !== index).slice(0, 3);
+  const nextPosts = BLOG_POSTS.filter((_, i) => i !== index)
+    .slice(0, 3)
+    .map(({ id, slug: postSlug, title, category, readTime, image, excerpt, date }) => ({
+      id,
+      slug: postSlug,
+      title,
+      category,
+      readTime,
+      image,
+      excerpt,
+      date,
+    }));
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'Article',

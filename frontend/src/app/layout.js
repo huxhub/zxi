@@ -5,8 +5,6 @@ import { RouteScrollReset } from '@/components/layout/route-scroll-reset';
 import { SmoothScroll } from '@/components/layout/smooth-scroll';
 // import { VisitEnquiryModal } from '@/components/layout/visit-enquiry-modal';
 import './globals.css';
-import '../components/layout/visit-enquiry-modal.css';
-import '../features/contact/contact.css';
 
 export const metadata = {
   metadataBase: new URL('https://zxi.ae'),

@@ -1,4 +1,5 @@
 import { ServicesIndexView } from '@/features/services/services-index-view';
+import { SERVICES_DATA } from '@/features/services/services-data';
 
 export const metadata = {
   title: 'Interior Design & Fitout Services',
@@ -14,5 +15,6 @@ export const metadata = {
 };
 
 export default function ServicesPage() {
-  return <ServicesIndexView logo={{ src: '/zxi_dubailogo_black.svg', width: 220, height: 80 }} />;
+  const services = SERVICES_DATA.map(({ slug, title, heroImage }) => ({ slug, title, heroImage }));
+  return <ServicesIndexView logo={{ src: '/zxi_dubailogo_black.svg', width: 220, height: 80 }} services={services} />;
 }

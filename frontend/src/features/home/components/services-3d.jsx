@@ -26,7 +26,7 @@ export function Services3D({ services }) {
   return <section id="services" className="bloom-services" ref={root} aria-label="Interior services" style={{ '--card-angle': `${CARD_ANGLE}deg`, '--carousel-start': `${-(CARD_ANGLE * services.length)}deg` }}>
     <div className="bloom-services-heading"><p>Our capabilities</p><h2>Design, craftsmanship, and delivery—under one roof.</h2></div>
     <div className="bloom-scroll-track"><div className="bloom-stage"><div className="bloom-carousel">
-      {services.map((service, index) => <Link href={service.slug ? `/services/${service.slug}` : '/services'} className="bloom-card" style={{ '--card-index': index + 1 }} key={service.title} aria-label={`View ${service.title}`}>
+      {services.map((service, index) => <Link href={service.slug ? `/services/${service.slug}` : '/services'} prefetch={false} className="bloom-card" style={{ '--card-index': index + 1 }} key={service.title} aria-label={`View ${service.title}`}>
         <span className="bloom-card-surface"><span className="carousel_card_img"><Photo image={service.image} alt={service.title} sizes="(max-width: 767px) 100vw, 40vw" /></span><span className="bloom-card-shade" /><span className="bloom-card-copy"><span className="bloom-card-title">{service.title}</span><span className="bloom-card-link">Explore service <span aria-hidden="true">&#8599;</span></span></span></span>
       </Link>)}
     </div></div></div>

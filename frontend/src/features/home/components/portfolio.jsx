@@ -16,7 +16,7 @@ export function Portfolio({ projects }) {
           const isTwoCols = [2, 3, 4].includes(index);
           const isHeroCard = index < 2;
           return (
-            <Link key={`${project.slug}-${index}`} href={`/projects/${project.slug}`}
+            <Link key={`${project.slug}-${index}`} href={`/projects/${project.slug}`} prefetch={false}
               className={`project-card ${isHeroCard ? 'project-card-hero' : ''} group relative overflow-hidden bg-neutral-900 cursor-pointer will-change-transform col-span-1 ${isTwoCols ? 'md:col-span-2 aspect-[0.85]' : 'md:col-span-3 aspect-[16/12]'}`}
               aria-label={`View ${project.title}, ${project.location}`}>
               <div className="project-card-img-wrap absolute -inset-y-[10%] inset-x-0 h-[120%] w-full will-change-transform">

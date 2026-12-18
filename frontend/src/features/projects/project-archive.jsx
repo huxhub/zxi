@@ -21,7 +21,7 @@ export function ProjectArchive({ projects, standalone = false }) {
       <div className="folio-grid" aria-label="Projects">
         {visible.map((project, index) => <article className="folio-card" key={`${filter}-${project.slug}-${index}`} style={{ '--project-color': project.color }}>
           <div className="folio-frame">
-            <Link href={`/projects/${project.slug}`} className="folio-image" aria-label={`View ${project.title}, ${project.location}`}>
+            <Link href={`/projects/${project.slug}`} prefetch={false} className="folio-image" aria-label={`View ${project.title}, ${project.location}`}>
               <Photo image={project.image} alt={`${project.title} — ${project.scope}`} sizes="(max-width: 768px) 100vw, 34vw" />
               <span className="folio-hover"><span>{project.title}<small>{project.category}</small></span><span aria-hidden="true">&#8599;</span></span>
             </Link>
@@ -29,7 +29,7 @@ export function ProjectArchive({ projects, standalone = false }) {
           <div className="folio-caption"><h3>{project.title}</h3><span>{project.category}</span></div>
         </article>)}
       </div>
-      <div className="folio-end"><span>{visible.length} views / {filter === 'All' ? 'All projects' : filter}</span>{!standalone && <Link href="/projects">Explore the project collection &#8599;</Link>}</div>
+      <div className="folio-end"><span>{visible.length} views / {filter === 'All' ? 'All projects' : filter}</span>{!standalone && <Link href="/projects" prefetch={false}>Explore the project collection &#8599;</Link>}</div>
     </section>
   );
 }

@@ -35,6 +35,7 @@ export function Footer({ logo, onNavigate }) {
           </h3>
           <Link
             href="/projects"
+            prefetch={false}
             className="text-[#282722] hover:text-[#5C574E] transition-colors"
             onClick={(e) => {
               navigate(e, 'portfolio');
@@ -44,6 +45,7 @@ export function Footer({ logo, onNavigate }) {
           </Link>
           <Link
             href="/services"
+            prefetch={false}
             className="text-[#282722] hover:text-[#5C574E] transition-colors"
             onClick={(e) => {
               navigate(e, 'services');
@@ -51,14 +53,15 @@ export function Footer({ logo, onNavigate }) {
           >
             Services
           </Link>
-          <Link href="/blog" className="text-[#282722] hover:text-[#5C574E] transition-colors">
+          <Link href="/blog" prefetch={false} className="text-[#282722] hover:text-[#5C574E] transition-colors">
             Blog & Insights
           </Link>
-          <Link href="/packages" className="text-[#282722] hover:text-[#5C574E] transition-colors">
+          <Link href="/packages" prefetch={false} className="text-[#282722] hover:text-[#5C574E] transition-colors">
             Packages
           </Link>
           <Link
             href="/#about"
+            prefetch={false}
             className="text-[#282722] hover:text-[#5C574E] transition-colors"
             onClick={(e) => {
               navigate(e, 'about');
@@ -68,6 +71,7 @@ export function Footer({ logo, onNavigate }) {
           </Link>
           <Link
             href="/#advantages"
+            prefetch={false}
             className="text-[#282722] hover:text-[#5C574E] transition-colors"
             onClick={(e) => {
               navigate(e, 'advantages');
@@ -77,6 +81,7 @@ export function Footer({ logo, onNavigate }) {
           </Link>
           <Link
             href="/contact"
+            prefetch={false}
             className="text-[#282722] hover:text-[#5C574E] transition-colors"
             onClick={(e) => {
               navigate(e, 'contact');
@@ -123,36 +128,42 @@ export function Footer({ logo, onNavigate }) {
           </h3>
           <Link
             href="/services/commercial-fitouts"
+            prefetch={false}
             className="text-[#282722] hover:text-[#5C574E] transition-colors"
           >
             Commercial fitouts
           </Link>
           <Link
             href="/services/residential-interiors"
+            prefetch={false}
             className="text-[#282722] hover:text-[#5C574E] transition-colors"
           >
             Residential interiors
           </Link>
           <Link
             href="/services/custom-furniture"
+            prefetch={false}
             className="text-[#282722] hover:text-[#5C574E] transition-colors"
           >
             Custom furniture & joinery
           </Link>
           <Link
             href="/services/turnkey-contracting"
+            prefetch={false}
             className="text-[#282722] hover:text-[#5C574E] transition-colors"
           >
             Turnkey Contracting
           </Link>
           <Link
             href="/services/hospitality-wellness"
+            prefetch={false}
             className="text-[#282722] hover:text-[#5C574E] transition-colors"
           >
             Hospitality & wellness
           </Link>
           <Link
             href="/interior-fit-out-company-in-dubai"
+            prefetch={false}
             className="text-[#282722] hover:text-[#5C574E] transition-colors"
           >
             Interior fit-out company in Dubai
@@ -172,6 +183,7 @@ export function Footer({ logo, onNavigate }) {
         <span>© ZXI Interiors and Contracting. All rights reserved.</span>
         <Link
           href="/"
+          prefetch={false}
           className="text-[#282722] hover:text-[#5C574E] transition-colors"
           onClick={(e) => {
             navigate(e, 'home');

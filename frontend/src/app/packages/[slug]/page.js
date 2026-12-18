@@ -34,7 +34,16 @@ export default function PackagePage({ params }) {
 async function PackageContent({ params }) {
   const { slug } = await params;
   const collection = getPackageCollection(slug);
-  if (collection) return <PackageCollectionView collection={collection} />;
+  if (collection) {
+    const collectionWithPrices = {
+      ...collection,
+      tiers: collection.tiers.map((tier) => ({
+        ...tier,
+        price: getPackage(tier.slug)?.price || '',
+      })),
+    };
+    return <PackageCollectionView collection={collectionWithPrices} />;
+  }
   const item = getPackage(slug);
   if (!item) notFound();
   return <PackageDetailView item={item} />;

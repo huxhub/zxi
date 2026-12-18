@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 
 const DEFAULT_PROJECT_TITLES = [
   { title: 'Samsara Tribe Yoga', category: 'Hospitality fitout' },
@@ -19,6 +19,7 @@ const DEFAULT_PROJECT_TITLES = [
 
 export function SiteNav({ logo, projects = [], onSelectProject, onNavigate, darkAtTop = false }) {
   const pathname = usePathname();
+  const router = useRouter();
   const dialog = useRef(null);
   const header = useRef(null);
   const [open, setOpen] = useState(false);
@@ -28,39 +29,60 @@ export function SiteNav({ logo, projects = [], onSelectProject, onNavigate, dark
   const [isPastHero, setIsPastHero] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const hero =
-        document.getElementById('home') ||
-        document.querySelector('.contact-hero') ||
-        document.querySelector('main > header.relative') ||
-        document.querySelector('[data-hero]');
+    const hero =
+      document.getElementById('home') ||
+      document.querySelector('.contact-hero') ||
+      document.querySelector('main > header.relative') ||
+      document.querySelector('[data-hero]');
 
-      if (hero) {
-        const heroBottom = hero.getBoundingClientRect().bottom;
-        setIsPastHero(heroBottom <= 70);
-      } else {
-        setIsPastHero(window.scrollY > 40);
-      }
+    if (hero) {
+      const updateFromHero = () => {
+        setIsPastHero(hero.getBoundingClientRect().bottom <= 70);
+      };
+      updateFromHero();
+      const observer = new IntersectionObserver(
+        ([entry]) => setIsPastHero(entry.boundingClientRect.bottom <= 70),
+        { rootMargin: '-70px 0px 0px 0px', threshold: 0 }
+      );
+      observer.observe(hero);
+      window.addEventListener('resize', updateFromHero, { passive: true });
+      return () => {
+        observer.disconnect();
+        window.removeEventListener('resize', updateFromHero);
+      };
+    }
+
+    let rafId = 0;
+    const checkScroll = () => {
+      rafId = 0;
+      setIsPastHero(window.scrollY > 40);
     };
-
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('resize', handleScroll, { passive: true });
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(checkScroll);
+    };
+    checkScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
     return () => {
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', handleScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
     };
-  }, []);
+  }, [pathname]);
 
   // Keep sticky controls below the actual header at every responsive size.
   useEffect(() => {
+    let lastHeight = -1;
     const updateHeight = () => {
       if (!header.current) return;
-      document.documentElement.style.setProperty('--site-header-height', `${Math.ceil(header.current.getBoundingClientRect().height)}px`);
+      const nextHeight = Math.ceil(header.current.getBoundingClientRect().height);
+      if (nextHeight === lastHeight) return;
+      lastHeight = nextHeight;
+      document.documentElement.style.setProperty('--site-header-height', `${nextHeight}px`);
     };
     updateHeight();
     const observer = new ResizeObserver(updateHeight);
-    observer.observe(header.current);
+    if (header.current) observer.observe(header.current);
     return () => {
       observer.disconnect();
       document.documentElement.style.removeProperty('--site-header-height');
@@ -81,7 +103,7 @@ export function SiteNav({ logo, projects = [], onSelectProject, onNavigate, dark
       return;
     }
     const routes = { home: '/', portfolio: '/projects', services: '/services', contact: '/contact' };
-    window.location.assign(routes[id] || `/#${id}`);
+    router.push(routes[id] || `/#${id}`);
   };
 
   const handleProjectClick = (project) => {
@@ -209,6 +231,7 @@ export function SiteNav({ logo, projects = [], onSelectProject, onNavigate, dark
               <div className={`drawer-primary-row ${pathname.startsWith('/projects') ? 'is-active' : ''} w-full flex items-center justify-between group`}>
                 <Link
                   href="/projects"
+                  prefetch={false}
                   onClick={close}
                   aria-current={pathname.startsWith('/projects') ? 'page' : undefined}
                   className="text-left text-lg sm:text-xl md:text-2xl font-normal tracking-tight text-[#282722] hover:text-[#5C574E] transition-colors cursor-pointer focus:outline-none"
@@ -234,32 +257,32 @@ export function SiteNav({ logo, projects = [], onSelectProject, onNavigate, dark
               </div>
 
               {/* Sub-projects accordion dropdown */}
-              <div
-                className={`grid transition-all duration-300 ease-in-out ${portfolioOpen ? 'grid-rows-[1fr] opacity-100 mt-3 pt-2' : 'grid-rows-[0fr] opacity-0'
-                  }`}
-              >
-                <div className="project-list-items overflow-hidden flex flex-col gap-2.5 pl-4 border-l-2 border-[#282722]/25 text-base sm:text-lg font-light text-[#282722]/75 max-h-56 overflow-y-auto">
-                  <Link
-                    href="/projects"
-                    onClick={close}
-                    className="text-left font-medium text-[#282722] hover:text-[#5C574E] transition-colors cursor-pointer focus:outline-none"
-                  >
-                    All Projects Page →
-                  </Link>
-                  {projectList.map((project, idx) => (
-                    <button
-                      key={`${project.title}-${idx}`}
-                      onClick={() => handleProjectClick(project)}
-                      className="text-left hover:text-[#282722] transition-colors cursor-pointer focus:outline-none flex items-center justify-between gap-3 group/item py-0.5"
+              {portfolioOpen && (
+                <div className="grid transition-all duration-300 ease-in-out grid-rows-[1fr] opacity-100 mt-3 pt-2">
+                  <div className="project-list-items overflow-hidden flex flex-col gap-2.5 pl-4 border-l-2 border-[#282722]/25 text-base sm:text-lg font-light text-[#282722]/75 max-h-56 overflow-y-auto">
+                    <Link
+                      href="/projects"
+                      prefetch={false}
+                      onClick={close}
+                      className="text-left font-medium text-[#282722] hover:text-[#5C574E] transition-colors cursor-pointer focus:outline-none"
                     >
-                      <span className="truncate">{project.title}</span>
-                      <span className="text-xs text-[#282722]/60 group-hover/item:text-[#282722] whitespace-nowrap">
-                        {project.category || project.location}
-                      </span>
-                    </button>
-                  ))}
+                      All Projects Page →
+                    </Link>
+                    {projectList.map((project, idx) => (
+                      <button
+                        key={`${project.title}-${idx}`}
+                        onClick={() => handleProjectClick(project)}
+                        className="text-left hover:text-[#282722] transition-colors cursor-pointer focus:outline-none flex items-center justify-between gap-3 group/item py-0.5"
+                      >
+                        <span className="truncate">{project.title}</span>
+                        <span className="text-xs text-[#282722]/60 group-hover/item:text-[#282722] whitespace-nowrap">
+                          {project.category || project.location}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
 
             <div>
@@ -294,7 +317,7 @@ export function SiteNav({ logo, projects = [], onSelectProject, onNavigate, dark
               <div id="navigation-services" inert={!servicesOpen} className={`grid transition-all duration-300 ease-out ${servicesOpen ? 'grid-rows-[1fr] opacity-100 mt-3' : 'grid-rows-[0fr] opacity-0'}`}>
                 <div className="overflow-hidden border-l border-[#282722]/25 pl-4">
                   <div className="flex flex-col gap-2.5 pb-1 text-[15px] leading-snug text-[#282722]/75 sm:text-[17px]">
-                    <Link href="/services" onClick={close} aria-current={pathname === '/services' ? 'page' : undefined} className="drawer-submenu-link w-fit font-medium text-[#282722] focus:outline-none">
+                    <Link href="/services" prefetch={false} onClick={close} aria-current={pathname === '/services' ? 'page' : undefined} className="drawer-submenu-link w-fit font-medium text-[#282722] focus:outline-none">
                       All Services →
                     </Link>
                     {[
@@ -304,7 +327,7 @@ export function SiteNav({ logo, projects = [], onSelectProject, onNavigate, dark
                       ['Custom Furniture', 'custom-furniture'],
                       ['Hospitality & Wellness', 'hospitality-wellness'],
                     ].map(([label, slug]) => (
-                      <Link key={slug} href={`/services/${slug}`} onClick={close} aria-current={pathname === `/services/${slug}` ? 'page' : undefined} className="drawer-submenu-link w-fit focus:outline-none">
+                      <Link key={slug} href={`/services/${slug}`} prefetch={false} onClick={close} aria-current={pathname === `/services/${slug}` ? 'page' : undefined} className="drawer-submenu-link w-fit focus:outline-none">
                         {label}
                       </Link>
                     ))}
@@ -349,7 +372,7 @@ export function SiteNav({ logo, projects = [], onSelectProject, onNavigate, dark
               >
                 <div className="overflow-hidden border-l border-[#282722]/25 pl-4">
                   <div className="flex flex-col gap-2.5 pb-1 text-[15px] leading-snug text-[#282722]/75 sm:text-[17px]">
-                    <Link href="/packages" onClick={close} aria-current={pathname === '/packages' ? 'page' : undefined} className="drawer-submenu-link w-fit font-medium text-[#282722] focus:outline-none">
+                    <Link href="/packages" prefetch={false} onClick={close} aria-current={pathname === '/packages' ? 'page' : undefined} className="drawer-submenu-link w-fit font-medium text-[#282722] focus:outline-none">
                       All Packages →
                     </Link>
                     {[
@@ -360,7 +383,7 @@ export function SiteNav({ logo, projects = [], onSelectProject, onNavigate, dark
                       ['Residential / Villa', 'residential-villa'],
                       ['Premium Residential', 'premium'],
                     ].map(([label, slug]) => (
-                      <Link key={slug} href={`/packages/${slug}`} onClick={close} aria-current={pathname === `/packages/${slug}` ? 'page' : undefined} className="drawer-submenu-link w-fit focus:outline-none">
+                      <Link key={slug} href={`/packages/${slug}`} prefetch={false} onClick={close} aria-current={pathname === `/packages/${slug}` ? 'page' : undefined} className="drawer-submenu-link w-fit focus:outline-none">
                         {label}
                       </Link>
                     ))}
@@ -371,6 +394,7 @@ export function SiteNav({ logo, projects = [], onSelectProject, onNavigate, dark
 
             <Link
               href="/blog"
+              prefetch={false}
               onClick={close}
               aria-current={pathname.startsWith('/blog') ? 'page' : undefined}
               className={`drawer-primary-link ${pathname.startsWith('/blog') ? 'is-active' : ''} text-left text-lg sm:text-xl md:text-2xl font-normal tracking-tight text-[#282722] hover:text-[#5C574E] transition-colors cursor-pointer focus:outline-none`}

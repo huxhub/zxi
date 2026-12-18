@@ -4,7 +4,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { SiteNav } from '@/components/layout/site-nav';
 import { Footer } from '@/components/layout/footer';
-import { getPackage } from './packages-data';
 
 export function PackageCollectionView({ collection }) {
   return (
@@ -25,21 +24,17 @@ export function PackageCollectionView({ collection }) {
 
         <section className="package-tier-list" aria-label={`${collection.title} package tiers`}>
           <p className="packages-eyebrow">Choose your level</p>
-          {collection.tiers.map((tier) => {
-            const item = getPackage(tier.slug);
-
-            return (
-              <Link href={`/packages/${tier.slug}`} className="package-tier" key={tier.slug}>
+          {collection.tiers.map((tier) => (
+              <Link href={`/packages/${tier.slug}`} prefetch={false} className="package-tier" key={tier.slug}>
                 <span className="package-tier-index">{tier.label}</span>
                 <div>
                   <h2>{tier.title}</h2>
                   <p>{tier.description}</p>
                 </div>
-                <span className="package-tier-price">{item.price}</span>
+                <span className="package-tier-price">{tier.price}</span>
                 <span className="package-tier-arrow" aria-hidden="true">→</span>
               </Link>
-            );
-          })}
+          ))}
         </section>
       </main>
       <Footer logo={{ src: '/zxi_dubailogo_black.svg' }} />

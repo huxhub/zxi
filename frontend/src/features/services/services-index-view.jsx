@@ -5,9 +5,9 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { SiteNav } from '@/components/layout/site-nav';
 import { Footer } from '@/components/layout/footer';
-import { SERVICES_DATA } from './services-data';
 
-export function ServicesIndexView({ logo }) {
+
+export function ServicesIndexView({ logo, services = [] }) {
   const router = useRouter();
 
   const handleNavigate = (id) => {
@@ -43,17 +43,18 @@ export function ServicesIndexView({ logo }) {
           </header>
 
           <section aria-label="ZXI services" className="grid grid-cols-1 md:grid-cols-2 gap-px overflow-hidden bg-neutral-300 border border-neutral-300">
-            {SERVICES_DATA.map((service, idx) => (
+            {services.map((service, idx) => (
               <Link
                 key={service.slug}
                 href={`/services/${service.slug}`}
-                className={`group relative min-h-[420px] sm:min-h-[500px] overflow-hidden bg-neutral-900 ${idx === SERVICES_DATA.length - 1 && SERVICES_DATA.length % 2 === 1 ? 'md:col-span-2' : ''}`}
+                prefetch={false}
+                className={`group relative min-h-[420px] sm:min-h-[500px] overflow-hidden bg-neutral-900 ${idx === services.length - 1 && services.length % 2 === 1 ? 'md:col-span-2' : ''}`}
               >
                 <Image
                   src={service.heroImage.src}
                   alt={service.title}
                   fill
-                  sizes={idx === SERVICES_DATA.length - 1 && SERVICES_DATA.length % 2 === 1 ? '100vw' : '(max-width: 767px) 100vw, 50vw'}
+                  sizes={idx === services.length - 1 && services.length % 2 === 1 ? '100vw' : '(max-width: 767px) 100vw, 50vw'}
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.045]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-black/5 transition-colors duration-500 group-hover:from-black/85 group-hover:via-black/25" />

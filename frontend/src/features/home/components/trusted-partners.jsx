@@ -31,26 +31,26 @@ export function TrustedPartners() {
     if (!viewport || !mobile.matches || reducedMotion.matches) return undefined;
 
     const rail = viewport.querySelector('.trusted-partners__rail');
-    let frame;
+    let frame = null;
+    let inView = false;
     let previousTime = performance.now();
     let interacting = false;
     let resumeAt = 0;
     let position = 0;
+    let loopWidth = 0;
     let ignoreScrollUntil = 0;
 
-    const setWidth = () => rail.scrollWidth / 3;
     const keepInLoop = () => {
-      const width = setWidth();
-      if (!width) return;
-      if (position >= width * 2) position -= width;
-      if (position <= 0) position += width;
+      if (!loopWidth) return;
+      if (position >= loopWidth * 2) position -= loopWidth;
+      if (position <= 0) position += loopWidth;
       ignoreScrollUntil = performance.now() + 80;
       viewport.scrollLeft = position;
     };
     const positionAtMiddleSet = () => {
-      const width = setWidth();
-      if (width) {
-        position = width;
+      loopWidth = rail.scrollWidth / 3;
+      if (loopWidth) {
+        position = loopWidth;
         ignoreScrollUntil = performance.now() + 80;
         viewport.scrollLeft = position;
       }
@@ -72,6 +72,8 @@ export function TrustedPartners() {
       keepInLoop();
     };
     const tick = (time) => {
+      frame = null;
+      if (!inView || document.hidden) return;
       const elapsed = Math.min(time - previousTime, 40);
       previousTime = time;
       if (!interacting && time >= resumeAt) {
@@ -80,19 +82,44 @@ export function TrustedPartners() {
       }
       frame = requestAnimationFrame(tick);
     };
+    const stop = () => {
+      if (frame !== null) {
+        cancelAnimationFrame(frame);
+        frame = null;
+      }
+    };
+    const start = () => {
+      if (frame === null && inView && !document.hidden) {
+        previousTime = performance.now();
+        frame = requestAnimationFrame(tick);
+      }
+    };
+    const onVisibility = () => {
+      if (document.hidden) stop();
+      else start();
+    };
 
     positionAtMiddleSet();
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      if (inView) start();
+      else stop();
+    }, { threshold: 0 });
+    observer.observe(viewport);
+
     viewport.addEventListener('pointerdown', pause, { passive: true });
     viewport.addEventListener('pointerup', resume, { passive: true });
     viewport.addEventListener('pointercancel', resume, { passive: true });
     viewport.addEventListener('touchstart', pause, { passive: true });
     viewport.addEventListener('touchend', resume, { passive: true });
     viewport.addEventListener('scroll', syncManualPosition, { passive: true });
-    window.addEventListener('resize', positionAtMiddleSet);
-    frame = requestAnimationFrame(tick);
+    window.addEventListener('resize', positionAtMiddleSet, { passive: true });
+    document.addEventListener('visibilitychange', onVisibility);
 
     return () => {
-      cancelAnimationFrame(frame);
+      stop();
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
       viewport.removeEventListener('pointerdown', pause);
       viewport.removeEventListener('pointerup', resume);
       viewport.removeEventListener('pointercancel', resume);

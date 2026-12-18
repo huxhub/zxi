@@ -4,9 +4,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { SiteNav } from '@/components/layout/site-nav';
 import { Footer } from '@/components/layout/footer';
-import { PACKAGE_INDEX } from './packages-data';
 
-export function PackagesIndexView() {
+export function PackagesIndexView({ items = [] }) {
   return (
     <>
       <SiteNav darkAtTop logo={{ src: '/zxi_dubailogo_black.svg' }} />
@@ -19,8 +18,8 @@ export function PackagesIndexView() {
           <p>Clear starting points, each with a defined scope, transparent offer price and complete list of inclusions.</p>
         </header>
         <section className="packages-grid" aria-label="Interior and fit-out packages">
-          {PACKAGE_INDEX.map((item, i) => (
-            <Link className={`package-card package-card--${i + 1}`} href={`/packages/${item.slug}`} key={item.slug}>
+          {items.map((item, i) => (
+            <Link className={`package-card package-card--${i + 1}`} href={`/packages/${item.slug}`} prefetch={false} key={item.slug}>
               <div className="package-image">
                 <Image src={item.image} alt={`${item.title} interior package`} fill sizes="(max-width: 800px) 100vw, 50vw" />
               </div>

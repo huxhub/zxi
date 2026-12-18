@@ -222,7 +222,7 @@ export function HomeView({ data }) {
 
         <AboutStats intro={data.intro} lenisRef={lenisRef} />
 
-        <ReviewsCarousel />
+        <ReviewsCarousel reviews={data.reviews} ratingSummary={data.ratingSummary} />
 
         <Advantages items={data.advantages} lenisRef={lenisRef} />
 

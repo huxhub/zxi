@@ -6,9 +6,8 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { SiteNav } from '@/components/layout/site-nav';
 import { Footer } from '@/components/layout/footer';
-import { BLOG_POSTS, BLOG_CATEGORIES } from './blog-data';
 
-export function BlogView({ logo }) {
+export function BlogView({ logo, posts = [], categories = [] }) {
   const router = useRouter();
   const [activeCategory, setActiveCategory] = useState('All');
 
@@ -26,8 +25,8 @@ export function BlogView({ logo }) {
 
   const filteredPosts =
     activeCategory === 'All'
-      ? BLOG_POSTS
-      : BLOG_POSTS.filter((post) => post.category === activeCategory);
+      ? posts
+      : posts.filter((post) => post.category === activeCategory);
 
   return (
     <>
@@ -50,7 +49,7 @@ export function BlogView({ logo }) {
 
           {/* Category Filter Pills */}
           <div className="flex items-center gap-2.5 overflow-x-auto pb-4 mb-16 scrollbar-none">
-            {BLOG_CATEGORIES.map((category) => {
+            {categories.map((category) => {
               const isActive = activeCategory === category;
               return (
                 <button
@@ -75,6 +74,7 @@ export function BlogView({ logo }) {
                 <Link
                   key={post.id}
                   href={`/blog/${post.slug}`}
+                  prefetch={false}
                   className="group flex flex-col justify-between"
                   aria-label={`Read full article: ${post.title}`}
                 >
